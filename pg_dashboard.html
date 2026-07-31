@@ -6,15 +6,15 @@
   <title>PG-Hub.in · Karvenagar Lead Intelligence Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:        #0d0f1a;
-      --surface:   #151827;
-      --surface2:  #1c2035;
-      --border:    rgba(255,255,255,0.07);
+      --bg:        #0c0c14;
+      --surface:   #13131f;
+      --surface2:  #1c1c2e;
+      --border:    #1f1f32;
       --text:      #e2e8f0;
       --muted:     #718096;
       --hot:       #f56565;
@@ -25,8 +25,8 @@
       --critical:  #fc8181;
       --high:      #f6ad55;
       --moderate:  #68d391;
-      --accent:    #667eea;
-      --accent2:   #764ba2;
+      --accent:    #6366f1;
+      --accent2:   #4f46e5;
       --girls:     #f687b3;
       --boys:      #63b3ed;
       --gold:      #f6e05e;
@@ -104,8 +104,38 @@
     .kpi-card.warm::before    { background: var(--warm); }
     .kpi-card.critical::before{ background: var(--critical); }
     .kpi-card.gold::before    { background: linear-gradient(90deg, var(--gold), #f6ad55); }
-    .kpi-icon { font-size: 24px; margin-bottom: 10px; }
-    .kpi-value { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .kpi-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+    .kpi-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--hot);
+      box-shadow: 0 0 8px rgba(245, 101, 101, 0.5);
+    }
+    .kpi-rupee {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .kpi-value { font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 26px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
     .kpi-label { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
     .kpi-sub { font-size: 11px; color: var(--accent); margin-top: 6px; font-weight: 500; }
 
@@ -216,7 +246,7 @@
     .score-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
     .rank-num { font-weight: 700; color: var(--muted); }
     .rank-num.top3 { color: var(--gold); }
-    .phone-link { color: var(--accent); text-decoration: none; font-family: monospace; font-size: 11px; }
+    .phone-link { color: var(--accent); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
     .phone-link:hover { text-decoration: underline; }
     .no-phone { color: var(--muted); font-size: 11px; }
 
@@ -258,31 +288,52 @@
   <!-- ── KPI Cards ── -->
   <div class="kpi-grid">
     <div class="kpi-card accent">
-      <div class="kpi-icon">🎯</div>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="6"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+        </svg>
+      </div>
       <div class="kpi-value">120</div>
       <div class="kpi-label">Total Leads</div>
       <div class="kpi-sub">109 independent · 11 chain</div>
     </div>
     <div class="kpi-card hot">
-      <div class="kpi-icon">🔴</div>
+      <div class="kpi-icon"><span class="kpi-dot"></span></div>
       <div class="kpi-value">4 <span style="font-size:14px;color:var(--warm)">+ 62</span></div>
       <div class="kpi-label">HOT + WARM Leads</div>
       <div class="kpi-sub">55% of pipeline is actionable</div>
     </div>
     <div class="kpi-card critical">
-      <div class="kpi-icon">🚨</div>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+          <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+          <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+          <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+          <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+        </svg>
+      </div>
       <div class="kpi-value">87</div>
       <div class="kpi-label">Zero Digital Presence</div>
       <div class="kpi-sub">72.5% are completely dark</div>
     </div>
     <div class="kpi-card gold">
-      <div class="kpi-icon">💰</div>
+      <div class="kpi-icon"><span class="kpi-rupee">₹</span></div>
       <div class="kpi-value">₹17.9K</div>
       <div class="kpi-label">Avg CLTV / PG</div>
       <div class="kpi-sub">Over 18-month platform tenure</div>
     </div>
     <div class="kpi-card warm">
-      <div class="kpi-icon">📈</div>
+      <div class="kpi-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+          <polyline points="17 6 23 6 23 12"></polyline>
+        </svg>
+      </div>
       <div class="kpi-value">₹49.7K</div>
       <div class="kpi-label">Monthly Revenue Potential</div>
       <div class="kpi-sub">At 5% platform fee on ₹9.9L TAM</div>
@@ -462,7 +513,7 @@
       </table>
     </div>
     <div class="insight-box" style="margin-top:14px; border-radius: 8px; border-left-width: 3px;">
-      💡 <strong>Calling order:</strong> Start with CRITICAL urgency → HIGH urgency → by Lead Score.
+      <strong>Calling order:</strong> Start with CRITICAL urgency → HIGH urgency → by Lead Score.
       Use the personalized pitch from <code>pg_leads_enriched.csv</code> for each call.
     </div>
   </div>
