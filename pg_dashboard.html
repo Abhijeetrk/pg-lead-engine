@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PG-Hub.in · Karvenagar Lead Intelligence Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0d0f1a;
+      --surface:   #151827;
+      --surface2:  #1c2035;
+      --border:    rgba(255,255,255,0.07);
+      --text:      #e2e8f0;
+      --muted:     #718096;
+      --hot:       #f56565;
+      --warm:      #ed8936;
+      --nurture:   #4299e1;
+      --low:       #718096;
+      --b2b:       #9f7aea;
+      --critical:  #fc8181;
+      --high:      #f6ad55;
+      --moderate:  #68d391;
+      --accent:    #667eea;
+      --accent2:   #764ba2;
+      --girls:     #f687b3;
+      --boys:      #63b3ed;
+      --gold:      #f6e05e;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1a1f3a 0%, #0d1b2a 50%, #1a0a2e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px);
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .logo-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; color: white;
+    }
+    .header h1 { font-size: 20px; font-weight: 700; color: #fff; }
+    .header h1 span { color: var(--accent); }
+    .header-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      background: rgba(102,126,234,0.15); border: 1px solid rgba(102,126,234,0.3);
+      color: var(--accent); font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #48bb78;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+    /* ── Layout ── */
+    .main { max-width: 1440px; margin: 0 auto; padding: 32px 40px; }
+
+    /* ── KPI Cards ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .kpi-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      border-radius: 16px 16px 0 0;
+    }
+    .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .kpi-card.accent::before  { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .kpi-card.hot::before     { background: var(--hot); }
+    .kpi-card.warm::before    { background: var(--warm); }
+    .kpi-card.critical::before{ background: var(--critical); }
+    .kpi-card.gold::before    { background: linear-gradient(90deg, var(--gold), #f6ad55); }
+    .kpi-icon { font-size: 24px; margin-bottom: 10px; }
+    .kpi-value { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--accent); margin-top: 6px; font-weight: 500; }
+
+    /* ── Section Headers ── */
+    .section-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .section-header h2 { font-size: 16px; font-weight: 700; color: #fff; }
+    .section-header .pill {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      font-size: 11px; color: var(--muted); padding: 3px 10px; border-radius: 20px;
+    }
+    .section-divider { width: 3px; height: 18px; background: var(--accent); border-radius: 2px; }
+
+    /* ── Chart Grid ── */
+    .chart-grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;
+    }
+    .chart-grid-3 {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px;
+    }
+    .chart-grid-scatter {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+    .chart-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+    .chart-title { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .chart-subtitle { font-size: 11px; color: var(--muted); margin-bottom: 18px; }
+    .chart-container { position: relative; }
+
+    /* ── Insight callout ── */
+    .insight-box {
+      background: rgba(102,126,234,0.08);
+      border: 1px solid rgba(102,126,234,0.2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: #a0aec0;
+      margin-top: 14px;
+    }
+    .insight-box strong { color: var(--accent); }
+
+    /* ── Funnel ── */
+    .funnel-bar {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    }
+    .funnel-label { font-size: 12px; color: var(--muted); width: 120px; flex-shrink: 0; }
+    .funnel-track { flex: 1; background: rgba(255,255,255,0.05); border-radius: 6px; height: 28px; overflow: hidden; }
+    .funnel-fill {
+      height: 100%; border-radius: 6px;
+      display: flex; align-items: center; padding-left: 10px;
+      font-size: 12px; font-weight: 600; color: white;
+      transition: width 1s ease;
+    }
+    .funnel-count { font-size: 12px; font-weight: 700; color: #fff; width: 36px; text-align: right; flex-shrink: 0; }
+    .funnel-pct { font-size: 11px; color: var(--muted); width: 38px; text-align: right; flex-shrink: 0; }
+
+    /* ── Top 20 Table ── */
+    .table-section { margin-bottom: 32px; }
+    .table-wrapper { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: var(--surface2); }
+    th {
+      padding: 12px 16px; text-align: left;
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s;
+    }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody tr:last-child { border-bottom: none; }
+    td {
+      padding: 12px 16px; font-size: 12px; color: var(--text);
+      vertical-align: middle;
+    }
+    .tier-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 20px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3px;
+    }
+    .tier-HOT      { background: rgba(245,101,101,0.15); color: var(--hot); border: 1px solid rgba(245,101,101,0.3); }
+    .tier-WARM     { background: rgba(237,137,54,0.15);  color: var(--warm); border: 1px solid rgba(237,137,54,0.3); }
+    .tier-NURTURE  { background: rgba(66,153,225,0.15);  color: var(--nurture); border: 1px solid rgba(66,153,225,0.3); }
+    .tier-LOW      { background: rgba(113,128,150,0.15); color: var(--low); border: 1px solid rgba(113,128,150,0.3); }
+    .urgency-CRITICAL { color: var(--critical); font-weight: 700; }
+    .urgency-HIGH     { color: var(--high); font-weight: 600; }
+    .urgency-MODERATE { color: var(--moderate); }
+    .urgency-LOW      { color: var(--muted); }
+    .digital-bar { display: flex; gap: 3px; }
+    .digital-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-filled { background: var(--accent); }
+    .dot-empty  { background: rgba(255,255,255,0.1); }
+    .score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .score-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; }
+    .score-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .rank-num { font-weight: 700; color: var(--muted); }
+    .rank-num.top3 { color: var(--gold); }
+    .phone-link { color: var(--accent); text-decoration: none; font-family: monospace; font-size: 11px; }
+    .phone-link:hover { text-decoration: underline; }
+    .no-phone { color: var(--muted); font-size: 11px; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center; padding: 32px;
+      font-size: 11px; color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-badge">PG</div>
+    <div>
+      <h1>PG-Hub<span>.in</span> · Lead Intelligence</h1>
+      <div class="header-subtitle">Karvenagar, Pune &nbsp;·&nbsp; 120 Leads &nbsp;·&nbsp; Scraped July 2026</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live-dot"></div>
+    <span class="badge">Live Dashboard</span>
+    <span class="badge">v2.0</span>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ── KPI Cards ── -->
+  <div class="kpi-grid">
+    <div class="kpi-card accent">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-value">120</div>
+      <div class="kpi-label">Total Leads</div>
+      <div class="kpi-sub">109 independent · 11 chain</div>
+    </div>
+    <div class="kpi-card hot">
+      <div class="kpi-icon">🔴</div>
+      <div class="kpi-value">4 <span style="font-size:14px;color:var(--warm)">+ 62</span></div>
+      <div class="kpi-label">HOT + WARM Leads</div>
+      <div class="kpi-sub">55% of pipeline is actionable</div>
+    </div>
+    <div class="kpi-card critical">
+      <div class="kpi-icon">🚨</div>
+      <div class="kpi-value">87</div>
+      <div class="kpi-label">Zero Digital Presence</div>
+      <div class="kpi-sub">72.5% are completely dark</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-value">₹17.9K</div>
+      <div class="kpi-label">Avg CLTV / PG</div>
+      <div class="kpi-sub">Over 18-month platform tenure</div>
+    </div>
+    <div class="kpi-card warm">
+      <div class="kpi-icon">📈</div>
+      <div class="kpi-value">₹49.7K</div>
+      <div class="kpi-label">Monthly Revenue Potential</div>
+      <div class="kpi-sub">At 5% platform fee on ₹9.9L TAM</div>
+    </div>
+  </div>
+
+  <!-- ── Row 1: Tier Donut + Digital Funnel + Vacancy Urgency ── -->
+  <div class="section-header">
+    <div class="section-divider"></div>
+    <h2>Pipeline Overview</h2>
+    <span class="pill">Lead Qualification</span>
+  </div>
+  <div class="chart-grid-3">
+
+    <!-- Lead Tier Donut -->
+    <div class="chart-card">
+      <div class="chart-title">Lead Tier Distribution</div>
+      <div class="chart-subtitle">Ranked by composite Lead Score</div>
+      <div class="chart-container" style="height:220px;">
+        <canvas id="tierChart"></canvas>
+      </div>
+      <div class="insight-box">
+        <strong>66 actionable leads</strong> (HOT + WARM) ready for outreach this week.
+        Enterprise pipeline of <strong>11 chain PG</strong> leads for B2B pitch.
+      </div>
+    </div>
+
+    <!-- Digital Presence Funnel -->
+    <div class="chart-card">
+      <div class="chart-title">Digital Presence Funnel</div>
+      <div class="chart-subtitle">No. of online channels per PG (website, email, Instagram, Facebook)</div>
+      <div style="margin-top: 10px;">
+        <div class="funnel-bar">
+          <span class="funnel-label">0 Channels (Dark)</span>
+          <div class="funnel-track"><div class="funnel-fill" style="width:72.5%;background:linear-gradient(90deg,#f56565,#fc8181);">72.5%</div></div>
+          <span class="funnel-count">87</span>
+        </div>
+        <div class="funnel-bar">
+          <span class="funnel-label">1 Channel</span>
+          <div class="funnel-track"><div class="funnel-fill" style="width:12.5%;background:linear-gradient(90deg,#ed8936,#f6ad55);">12.5%</div></div>
+          <span class="funnel-count">15</span>
+        </div>
+        <div class="funnel-bar">
+          <span class="funnel-label">2 Channels</span>
+          <div class="funnel-track"><div class="funnel-fill" style="width:1.7%;background:linear-gradient(90deg,#ecc94b,#f6e05e);">1.7%</div></div>
+          <span class="funnel-count">2</span>
+        </div>
+        <div class="funnel-bar">
+          <span class="funnel-label">3 Channels</span>
+          <div class="funnel-track"><div class="funnel-fill" style="width:5%;background:linear-gradient(90deg,#68d391,#48bb78);">5%</div></div>
+          <span class="funnel-count">6</span>
+        </div>
+        <div class="funnel-bar">
+          <span class="funnel-label">4 Channels (Full)</span>
+          <div class="funnel-track"><div class="funnel-fill" style="width:8.3%;background:linear-gradient(90deg,#667eea,#764ba2);">8.3%</div></div>
+          <span class="funnel-count">10</span>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>87 PGs are completely invisible online.</strong> Your pitch: <em>"Students literally cannot find you."</em>
+      </div>
+    </div>
+
+    <!-- Vacancy Urgency Donut -->
+    <div class="chart-card">
+      <div class="chart-title">Vacancy Urgency Level</div>
+      <div class="chart-subtitle">Estimated based on rating + digital maturity</div>
+      <div class="chart-container" style="height:220px;">
+        <canvas id="urgencyChart"></canvas>
+      </div>
+      <div class="insight-box">
+        <strong>10 CRITICAL + 32 HIGH</strong> urgency PGs — beds are going empty right now.
+        Call these 42 first with the urgency pitch template.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Row 2: Scatter Plot + Gender + Rating Seg ── -->
+  <div class="section-header">
+    <div class="section-divider"></div>
+    <h2>Market Analysis</h2>
+    <span class="pill">Rating · Reviews · Revenue</span>
+  </div>
+  <div class="chart-grid-scatter">
+
+    <!-- Bubble Chart: Rating vs Reviews -->
+    <div class="chart-card">
+      <div class="chart-title">Rating vs. Review Count — Lead Score Bubble Map</div>
+      <div class="chart-subtitle">Bubble size = Lead Score &nbsp;|&nbsp; Target zone: bottom-right (high reviews, low rating)</div>
+      <div class="chart-container" style="height:340px;">
+        <canvas id="scatterChart"></canvas>
+      </div>
+      <div class="insight-box">
+        <strong>Target quadrant:</strong> High review count (large PG) + Low rating (struggling) = highest conversion leads.
+        These owners feel the pain most acutely.
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <!-- Gender Split -->
+      <div class="chart-card" style="flex:1;">
+        <div class="chart-title">Gender Distribution</div>
+        <div class="chart-subtitle">Girls dominate the market (55%)</div>
+        <div class="chart-container" style="height:160px;">
+          <canvas id="genderChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Rating Segments -->
+      <div class="chart-card" style="flex:1;">
+        <div class="chart-title">Rating Segments</div>
+        <div class="chart-subtitle">Quality distribution across 120 PGs</div>
+        <div class="chart-container" style="height:160px;">
+          <canvas id="ratingSegChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Row 3: CLTV Bar ── -->
+  <div class="section-header">
+    <div class="section-divider"></div>
+    <h2>Revenue Intelligence</h2>
+    <span class="pill">CLTV · Rent Estimates</span>
+  </div>
+  <div class="chart-grid-2" style="margin-bottom:32px;">
+    <div class="chart-card">
+      <div class="chart-title">Estimated Monthly Rent Range — Top 20 Leads</div>
+      <div class="chart-subtitle">Min–Max rent bracket per PG (market benchmark model)</div>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="rentChart"></canvas>
+      </div>
+      <div class="insight-box">
+        <strong>Sharda Niketan</strong> (248 reviews, 3.9★) is your highest-value HOT lead — large established PG with premium pricing potential.
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Customer Lifetime Value (CLTV) — Top 20 Leads</div>
+      <div class="chart-subtitle">Estimated pg-hub.in revenue per PG over 18 months</div>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="cltvChart"></canvas>
+      </div>
+      <div class="insight-box">
+        <strong>Happy Days Girls Hostel</strong> has the highest CLTV at ₹23,417 — premium rated, large PG, zero digital = perfect conversion candidate.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Top 20 Table ── -->
+  <div class="section-header">
+    <div class="section-divider"></div>
+    <h2>Top 20 Priority Leads</h2>
+    <span class="pill">Ranked by Lead Score · Independent PGs Only</span>
+  </div>
+  <div class="table-section">
+    <div class="table-wrapper">
+      <table id="leadsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>PG Name</th>
+            <th>Tier</th>
+            <th>Score</th>
+            <th>Phone</th>
+            <th>Rating</th>
+            <th>Reviews</th>
+            <th>Gender</th>
+            <th>Est. Rent</th>
+            <th>CLTV</th>
+            <th>Urgency</th>
+            <th>Digital</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div class="insight-box" style="margin-top:14px; border-radius: 8px; border-left-width: 3px;">
+      💡 <strong>Calling order:</strong> Start with CRITICAL urgency → HIGH urgency → by Lead Score.
+      Use the personalized pitch from <code>pg_leads_enriched.csv</code> for each call.
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  Built for <a href="https://pg-hub.in">pg-hub.in</a> &nbsp;·&nbsp;
+  Data: Google Maps scrape + Market benchmarks &nbsp;·&nbsp;
+  120 PGs · Karvenagar, Pune · July 2026 &nbsp;·&nbsp;
+  <a href="pg_leads_enriched.csv">Download Enriched CSV</a>
+</footer>
+
+<script>
+// ── Embedded Data ──────────────────────────────────────────────────────────────
+const DATA = {"scatter":[{"x":4.2,"y":315,"r":12.0,"name":"Zolo Empire - PG in Karve Nagar | Gents PG","tier":"B2B ENTERPRISE","phone":"088845 18010","score":36.0,"rent":6500,"cltv":23220,"digital":4,"gender":"Boys"},{"x":3.9,"y":391,"r":10.0,"name":"Zolo Sapiens - PG in Karve Nagar | Gents PG","tier":"B2B ENTERPRISE","phone":"088845 18010","score":30.0,"rent":6500,"cltv":23220,"digital":4,"gender":"Boys"},{"x":4.3,"y":260,"r":12.033333333333333,"name":"Zolo Havelock - Women's PG in Karve Nagar","tier":"B2B ENTERPRISE","phone":"088845 18010","score":36.1,"rent":6500,"cltv":23220,"digital":4,"gender":"Girls"},{"x":4.8,"y":41,"r":11.566666666666666,"name":"Mauli PG","tier":"NURTURE","phone":"080804 96574","score":34.7,"rent":6209,"cltv":21869,"digital":1,"gender":"Unknown"},{"x":5.0,"y":24,"r":8.766666666666666,"name":"Soham Livings (PGs for Boys and Girls)","tier":"NURTURE","phone":"","score":26.3,"rent":6209,"cltv":21869,"digital":1,"gender":"Unisex"},{"x":1.0,"y":2,"r":24.0,"name":"PG Accomodation on Karve Road(Boys)","tier":"HOT","phone":"098229 23444","score":72.0,"rent":3240,"cltv":10935,"digital":0,"gender":"Boys"},{"x":5.0,"y":14,"r":8.1,"name":"Rupa Ladies Hostel","tier":"NURTURE","phone":"098908 60456","score":24.3,"rent":5197,"cltv":17685,"digital":0,"gender":"Girls"},{"x":5.0,"y":14,"r":8.1,"name":"Om Sai Guest House","tier":"NURTURE","phone":"","score":24.3,"rent":6209,"cltv":21869,"digital":0,"gender":"Unisex"},{"x":5.0,"y":13,"r":7.9,"name":"Sanket PG Boys hostel","tier":"NURTURE","phone":"088057 04047","score":23.7,"rent":4500,"cltv":14580,"digital":0,"gender":"Boys"},{"x":4.9,"y":84,"r":11.933333333333334,"name":"OM SAI GIRLS HOSTEL","tier":"WARM","phone":"098905 30267","score":35.8,"rent":5670,"cltv":19770,"digital":0,"gender":"Girls"},{"x":3.9,"y":248,"r":22.766666666666666,"name":"Sharda Niketan Girl's Hostel","tier":"HOT","phone":"096655 84090","score":68.3,"rent":5433,"cltv":18465,"digital":0,"gender":"Girls"},{"x":4.2,"y":94,"r":12.266666666666666,"name":"Ashwini Ladies Hostel And PG","tier":"WARM","score":36.8,"rent":5197,"cltv":17685,"digital":0,"gender":"Girls"},{"x":4.5,"y":56,"r":12.933333333333333,"name":"Jai Ambe Hostel","tier":"WARM","phone":"087884 36960","score":38.8,"rent":5670,"cltv":19770,"digital":0,"gender":"Girls"},{"x":4.7,"y":40,"r":11.366666666666667,"name":"The Nest - Ladies PG Hostel","tier":"WARM","phone":"094031 93022","score":34.1,"rent":5670,"cltv":19770,"digital":0,"gender":"Girls"},{"x":4.8,"y":180,"r":21.3,"name":"Happy Days Girls Hostel","tier":"WARM","phone":"070301 16464","score":63.9,"rent":6519,"cltv":23417,"digital":0,"gender":"Girls"},{"x":4.3,"y":68,"r":12.133333333333333,"name":"Gurukrupa Ladies Hostel","tier":"WARM","phone":"097305 58884","score":36.4,"rent":5197,"cltv":17685,"digital":0,"gender":"Girls"},{"x":5.0,"y":5,"r":7.7,"name":"Swadheenatai Hostel","tier":"NURTURE","phone":"","score":23.1,"rent":5197,"cltv":17685,"digital":0,"gender":"Girls"},{"x":4.8,"y":94,"r":20.433333333333334,"name":"Shri Hari Krupa Girls PG Hostel","tier":"WARM","phone":"097129 82331","score":61.3,"rent":5670,"cltv":19770,"digital":0,"gender":"Girls"},{"x":4.6,"y":94,"r":20.433333333333334,"name":"Yashmitha Ladies Hostel, Bhagyoday colony hou","tier":"WARM","phone":"096234 17700","score":61.3,"rent":5670,"cltv":19770,"digital":0,"gender":"Girls"},{"x":4.3,"y":95,"r":20.433333333333334,"name":"KETAKI GIRLS HOSTEL AND PG","tier":"WARM","phone":"086008 88502","score":61.3,"rent":5197,"cltv":17685,"digital":0,"gender":"Girls"},{"x":3.8,"y":71,"r":21.3,"name":"Shama Boys Hostel","tier":"WARM","phone":"094223 63298","score":63.9,"rent":4500,"cltv":14580,"digital":0,"gender":"Boys"},{"x":3.8,"y":66,"r":21.2,"name":"Shantai Boys Hostel & PG Karvenagar","tier":"WARM","phone":"096577 04602","score":63.6,"rent":4500,"cltv":14580,"digital":0,"gender":"Boys"},{"x":3.7,"y":55,"r":21.2,"name":"Brahmachaitanya Girls Hostel","tier":"WARM","phone":"080876 74539","score":63.6,"rent":4725,"cltv":15601,"digital":0,"gender":"Girls"},{"x":3.6,"y":96,"r":22.233333333333334,"name":"Saheli Home Ladies Hostel- Karve Nagar, Pune","tier":"HOT","phone":"098222 47261","score":66.7,"rent":4725,"cltv":15601,"digital":0,"gender":"Girls"},{"x":3.6,"y":82,"r":22.0,"name":"Naik House - Girls Hostel","tier":"HOT","phone":"098228 44888","score":66.0,"rent":4725,"cltv":15601,"digital":0,"gender":"Girls"},{"x":4.5,"y":112,"r":20.666666666666668,"name":"Hindavi Girl's Hostel and PG Karvenagar","tier":"WARM","phone":"095613 48433","score":62.0,"rent":6519,"cltv":23417,"digital":0,"gender":"Girls"},{"x":4.6,"y":110,"r":20.633333333333333,"name":"Shubharambh PG Hostel karvenagar pune","tier":"WARM","phone":"098225 12802","score":61.9,"rent":6209,"cltv":21869,"digital":0,"gender":"Unknown"}],"tier_counts":{"WARM":62,"NURTURE":40,"B2B ENTERPRISE":11,"HOT":4,"LOW":3},"gender_counts":{"Girls":66,"Boys":30,"Unknown":18,"Unisex":6},"dig_counts":{"0":87,"1":15,"2":2,"3":6,"4":10},"urgency_counts":{"MODERATE":46,"HIGH":32,"LOW":32,"CRITICAL":10},"rating_seg_counts":{"4.7+ Premium":37,"4.3-4.7 Good":27,"4.0-4.3 Average":27,"3.5-4.0 Below Avg":18,"<3.5 Struggling":11},"top20":[{"rank":1,"name":"PG Accomodation on Karve Road(Boys)","tier":"HOT","score":72.0,"phone":"098229 23444","rating":1.0,"reviews":2,"gender":"Boys","rent":3240,"cltv":10935,"urgency":"CRITICAL","digital":0},{"rank":2,"name":"Sharda Niketan Girl's Hostel","tier":"HOT","score":68.3,"phone":"096655 84090","rating":3.9,"reviews":248,"gender":"Girls","rent":5433,"cltv":18465,"urgency":"HIGH","digital":0},{"rank":3,"name":"Saheli Home Ladies Hostel- Karve Nagar, Pune","tier":"HOT","score":66.7,"phone":"098222 47261","rating":3.6,"reviews":96,"gender":"Girls","rent":4725,"cltv":15601,"urgency":"HIGH","digital":0},{"rank":4,"name":"Naik House - Girls Hostel","tier":"HOT","score":66.0,"phone":"098228 44888","rating":3.6,"reviews":82,"gender":"Girls","rent":4725,"cltv":15601,"urgency":"HIGH","digital":0},{"rank":5,"name":"Namoh PG & Hostel","tier":"WARM","score":64.5,"phone":"","rating":1.0,"reviews":2,"gender":"Unknown","rent":3240,"cltv":10935,"urgency":"CRITICAL","digital":0},{"rank":6,"name":"Next home pg","tier":"WARM","score":64.2,"phone":"082085 46027","rating":3.4,"reviews":36,"gender":"Girls","rent":3780,"cltv":13005,"urgency":"CRITICAL","digital":0},{"rank":7,"name":"Happy Days Girls Hostel","tier":"WARM","score":63.9,"phone":"070301 16464","rating":4.8,"reviews":180,"gender":"Girls","rent":6519,"cltv":23417,"urgency":"HIGH","digital":0},{"rank":8,"name":"Shama Boys Hostel","tier":"WARM","score":63.9,"phone":"094223 63298","rating":3.8,"reviews":71,"gender":"Boys","rent":4500,"cltv":14580,"urgency":"HIGH","digital":0},{"rank":9,"name":"Sai Venkatesh Girls Hostel","tier":"WARM","score":63.7,"phone":"098508 81111","rating":3.4,"reviews":32,"gender":"Girls","rent":3780,"cltv":13005,"urgency":"CRITICAL","digital":0},{"rank":10,"name":"Shantai Boys Hostel & PG Karvenagar","tier":"WARM","score":63.6,"phone":"096577 04602","rating":3.8,"reviews":66,"gender":"Boys","rent":4500,"cltv":14580,"urgency":"HIGH","digital":0},{"rank":11,"name":"Brahmachaitanya Girls Hostel","tier":"WARM","score":63.6,"phone":"080876 74539","rating":3.7,"reviews":55,"gender":"Girls","rent":4725,"cltv":15601,"urgency":"HIGH","digital":0},{"rank":12,"name":"Snehangan pg for boys","tier":"WARM","score":63.4,"phone":"093077 97429","rating":2.3,"reviews":3,"gender":"Boys","rent":3240,"cltv":10935,"urgency":"CRITICAL","digital":0},{"rank":13,"name":"Shree Niketan Boys Hostel","tier":"WARM","score":63.0,"phone":"098233 12304","rating":3.5,"reviews":32,"gender":"Boys","rent":4500,"cltv":14580,"urgency":"HIGH","digital":0},{"rank":14,"name":"Muktai Boys PG","tier":"WARM","score":62.9,"phone":"","rating":1.0,"reviews":1,"gender":"Boys","rent":3240,"cltv":10935,"urgency":"CRITICAL","digital":0},{"rank":15,"name":"Hindavi Girl's Hostel and PG Karvenagar","tier":"WARM","score":62.0,"phone":"095613 48433","rating":4.5,"reviews":112,"gender":"Girls","rent":6519,"cltv":23417,"urgency":"HIGH","digital":0},{"rank":16,"name":"Shubharambh PG Hostel karvenagar pune","tier":"WARM","score":61.9,"phone":"098225 12802","rating":4.6,"reviews":110,"gender":"Unknown","rent":6209,"cltv":21869,"urgency":"HIGH","digital":0},{"rank":17,"name":"Rukmini PG Hostel","tier":"WARM","score":61.9,"phone":"","rating":2.5,"reviews":24,"gender":"Unknown","rent":3600,"cltv":12150,"urgency":"CRITICAL","digital":0},{"rank":18,"name":"KETAKI GIRLS HOSTEL AND PG","tier":"WARM","score":61.3,"phone":"086008 88502","rating":4.3,"reviews":95,"gender":"Girls","rent":5197,"cltv":17685,"urgency":"HIGH","digital":0},{"rank":19,"name":"Shri Hari Krupa Girls PG Hostel","tier":"WARM","score":61.3,"phone":"097129 82331","rating":4.8,"reviews":94,"gender":"Girls","rent":5670,"cltv":19770,"urgency":"HIGH","digital":0},{"rank":20,"name":"Yashmitha Ladies Hostel, Bhagyoday colony hou","tier":"WARM","score":61.3,"phone":"096234 17700","rating":4.6,"reviews":94,"gender":"Girls","rent":5670,"cltv":19770,"urgency":"HIGH","digital":0}],"kpis":{"total_leads":120,"hot_leads":4,"warm_leads":62,"dark_pgs":87,"critical_urgency":10,"high_urgency":32,"avg_cltv":17902,"total_addressable":994570,"platform_revenue":49728,"chain_pgs":11}};
+
+Chart.register(ChartDataLabels);
+
+const FONT = "'Inter', sans-serif";
+Chart.defaults.font.family = FONT;
+Chart.defaults.color = '#718096';
+
+// ── Helpers ──
+const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+
+// ── 1. Tier Donut ──────────────────────────────────────────────────────────────
+new Chart(document.getElementById('tierChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['HOT','WARM','NURTURE','LOW','B2B Enterprise'],
+    datasets: [{
+      data: [DATA.tier_counts.HOT||0, DATA.tier_counts.WARM||0, DATA.tier_counts.NURTURE||0, DATA.tier_counts.LOW||0, DATA.tier_counts['B2B ENTERPRISE']||0],
+      backgroundColor: ['#f56565','#ed8936','#4299e1','#4a5568','#9f7aea'],
+      borderColor: '#151827', borderWidth: 3,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    cutout: '65%', responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 10, padding: 14, font: { size: 11 } } },
+      datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: v => v > 0 ? v : '' },
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} leads` } }
+    }
+  }
+});
+
+// ── 2. Vacancy Urgency Donut ───────────────────────────────────────────────────
+new Chart(document.getElementById('urgencyChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['CRITICAL','HIGH','MODERATE','LOW'],
+    datasets: [{
+      data: [DATA.urgency_counts.CRITICAL||0, DATA.urgency_counts.HIGH||0, DATA.urgency_counts.MODERATE||0, DATA.urgency_counts.LOW||0],
+      backgroundColor: ['#fc8181','#f6ad55','#68d391','#4a5568'],
+      borderColor: '#151827', borderWidth: 3,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    cutout: '65%', responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 10, padding: 14, font: { size: 11 } } },
+      datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: v => v > 0 ? v : '' },
+      tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} PGs` } }
+    }
+  }
+});
+
+// ── 3. Scatter/Bubble Chart ───────────────────────────────────────────────────
+const tierColors = {
+  'HOT': '#f56565', 'WARM': '#ed8936', 'NURTURE': '#4299e1',
+  'LOW': '#718096', 'B2B ENTERPRISE': '#9f7aea'
+};
+
+const scatterDatasets = ['HOT','WARM','NURTURE','B2B ENTERPRISE','LOW'].map(tier => ({
+  label: tier,
+  data: DATA.scatter.filter(d => d.tier === tier).map(d => ({
+    x: d.x, y: d.y, r: Math.max(4, d.r),
+    _name: d.name, _phone: d.phone, _score: d.score,
+    _rent: d.rent, _cltv: d.cltv, _digital: d.digital, _gender: d.gender
+  })),
+  backgroundColor: tierColors[tier] + 'aa',
+  borderColor: tierColors[tier],
+  borderWidth: 1.5,
+}));
+
+new Chart(document.getElementById('scatterChart'), {
+  type: 'bubble',
+  data: { datasets: scatterDatasets },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: {
+        title: { display: true, text: 'Google Rating ★', font: { size: 11 } },
+        min: 0.5, max: 5.5,
+        grid: { color: 'rgba(255,255,255,0.05)' },
+        ticks: { font: { size: 10 } },
+      },
+      y: {
+        title: { display: true, text: 'Review Count (Capacity Proxy)', font: { size: 11 } },
+        grid: { color: 'rgba(255,255,255,0.05)' },
+        ticks: { font: { size: 10 } },
+      }
+    },
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+      datalabels: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => {
+            const d = ctx.raw;
+            return [
+              ` ${d._name}`,
+              ` Rating: ${ctx.parsed.x}★ · Reviews: ${ctx.parsed.y}`,
+              ` Score: ${d._score} · ${d._gender}`,
+              ` Rent: ${fmt(d._rent)}/mo · CLTV: ${fmt(d._cltv)}`,
+              ` Digital: ${d._digital}/4 channels`,
+            ];
+          }
+        }
+      },
+      // Target zone annotation
+      annotation: {}
+    }
+  }
+});
+
+// ── 4. Gender Chart ───────────────────────────────────────────────────────────
+new Chart(document.getElementById('genderChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Girls','Boys','Unknown','Unisex'],
+    datasets: [{
+      data: [DATA.gender_counts.Girls||0, DATA.gender_counts.Boys||0, DATA.gender_counts.Unknown||0, DATA.gender_counts.Unisex||0],
+      backgroundColor: ['#f687b3','#63b3ed','#718096','#68d391'],
+      borderRadius: 6, borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: {
+      legend: { display: false },
+      datalabels: { anchor: 'end', align: 'end', color: '#a0aec0', font: { size: 10, weight: '600' }, formatter: v => v },
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 10 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } },
+    }
+  }
+});
+
+// ── 5. Rating Segment Chart ────────────────────────────────────────────────────
+new Chart(document.getElementById('ratingSegChart'), {
+  type: 'bar',
+  data: {
+    labels: ['<3.5','3.5–4.0','4.0–4.3','4.3–4.7','4.7+'],
+    datasets: [{
+      data: [
+        DATA.rating_seg_counts['<3.5 Struggling']||0,
+        DATA.rating_seg_counts['3.5-4.0 Below Avg']||0,
+        DATA.rating_seg_counts['4.0-4.3 Average']||0,
+        DATA.rating_seg_counts['4.3-4.7 Good']||0,
+        DATA.rating_seg_counts['4.7+ Premium']||0,
+      ],
+      backgroundColor: ['#f56565','#ed8936','#ecc94b','#68d391','#667eea'],
+      borderRadius: 6, borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      datalabels: { anchor: 'end', align: 'end', color: '#a0aec0', font: { size: 10, weight: '600' }, formatter: v => v },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 10 } } },
+    }
+  }
+});
+
+// ── 6. Rent Range Bar Chart (Top 20) ──────────────────────────────────────────
+const top20Names = DATA.top20.map(d => d.name.length > 22 ? d.name.substring(0,22)+'…' : d.name);
+new Chart(document.getElementById('rentChart'), {
+  type: 'bar',
+  data: {
+    labels: top20Names,
+    datasets: [
+      { label: 'Min Rent', data: DATA.top20.map(d => d.rent), backgroundColor: 'rgba(102,126,234,0.6)', borderRadius: 4 },
+      { label: 'Max Rent', data: DATA.top20.map(d => Math.round(d.rent * 2.1)), backgroundColor: 'rgba(118,75,162,0.4)', borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 10 } },
+      datalabels: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt(c.raw)}/mo` } }
+    },
+    scales: {
+      x: { stacked: false, grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 45 } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 10 }, callback: v => '₹' + (v/1000).toFixed(0) + 'K' } },
+    }
+  }
+});
+
+// ── 7. CLTV Bar Chart (Top 20) ────────────────────────────────────────────────
+const cltvColors = DATA.top20.map(d =>
+  d.urgency === 'CRITICAL' ? '#fc8181' :
+  d.urgency === 'HIGH'     ? '#f6ad55' :
+  d.urgency === 'MODERATE' ? '#68d391' : '#718096'
+);
+new Chart(document.getElementById('cltvChart'), {
+  type: 'bar',
+  data: {
+    labels: top20Names,
+    datasets: [{
+      label: 'CLTV (18 months)',
+      data: DATA.top20.map(d => d.cltv),
+      backgroundColor: cltvColors,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      datalabels: { display: false },
+      tooltip: { callbacks: { label: c => ` CLTV: ${fmt(c.raw)} (18 mo) · Urgency: ${DATA.top20[c.dataIndex].urgency}` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 45 } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 10 }, callback: v => '₹' + (v/1000).toFixed(0) + 'K' } },
+    }
+  }
+});
+
+// ── 8. Populate Table ─────────────────────────────────────────────────────────
+const tbody = document.getElementById('tableBody');
+DATA.top20.forEach((row, i) => {
+  const dots = Array.from({length: 4}, (_, j) =>
+    `<div class="digital-dot ${j < row.digital ? 'dot-filled' : 'dot-empty'}"></div>`
+  ).join('');
+  const phoneHtml = row.phone
+    ? `<a class="phone-link" href="tel:${row.phone}">${row.phone}</a>`
+    : '<span class="no-phone">—</span>';
+  const scoreW = Math.min(100, row.score);
+  const rankCls = i < 3 ? 'rank-num top3' : 'rank-num';
+  const stars = '★'.repeat(Math.round(row.rating)) + '☆'.repeat(5 - Math.round(row.rating));
+
+  tbody.insertAdjacentHTML('beforeend', `
+    <tr>
+      <td><span class="${rankCls}">#${row.rank}</span></td>
+      <td style="max-width:200px;font-weight:500;">${row.name}</td>
+      <td><span class="tier-badge tier-${row.tier}">${row.tier}</span></td>
+      <td>
+        <div class="score-bar-wrap">
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:${scoreW}%"></div></div>
+          <span style="font-size:11px;font-weight:700;color:#a0aec0;white-space:nowrap;">${row.score.toFixed(1)}</span>
+        </div>
+      </td>
+      <td>${phoneHtml}</td>
+      <td style="font-weight:600;color:${row.rating < 3.5 ? '#fc8181' : row.rating >= 4.5 ? '#68d391' : '#f6ad55'}">
+        ${row.rating}★
+      </td>
+      <td style="color:#a0aec0;">${row.reviews}</td>
+      <td><span style="font-size:11px;color:${row.gender==='Girls'?'#f687b3':row.gender==='Boys'?'#63b3ed':'#718096'}">${row.gender}</span></td>
+      <td style="font-family:monospace;font-size:11px;">₹${Number(row.rent).toLocaleString('en-IN')}</td>
+      <td style="font-family:monospace;font-size:11px;color:#667eea;">₹${Number(row.cltv).toLocaleString('en-IN')}</td>
+      <td><span class="urgency-${row.urgency}">${row.urgency}</span></td>
+      <td><div class="digital-bar">${dots}</div></td>
+    </tr>
+  `);
+});
+</script>
+</body>
+</html>
