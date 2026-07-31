@@ -2,26 +2,190 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Owner Name Lookup | pg-hub.in</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body{font-family:'Inter',sans-serif;background:#0f172a;color:#f1f5f9;margin:0;padding:32px}
-    h1{font-size:22px;font-weight:700;margin:0 0 6px}
-    .sub{color:#64748b;font-size:13px;margin-bottom:28px}
-    .kpis{display:flex;gap:14px;margin-bottom:28px;flex-wrap:wrap}
-    .kpi{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px 20px;flex:1;min-width:120px}
-    .kv{font-size:26px;font-weight:800}.kl{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.4px}
-    .green{color:#22c55e} .amber{color:#f59e0b} .blue{color:#3b82f6}
-    .wrap{overflow-x:auto;border-radius:10px;border:1px solid #334155}
-    table{width:100%;border-collapse:collapse;font-size:13px}
-    th{background:#1e293b;padding:10px 14px;text-align:left;font-size:10px;font-weight:600;
-        color:#64748b;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #334155;white-space:nowrap}
-    td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
-    tr:hover td{background:rgba(255,255,255,.02)}
+    :root {
+      --bg-color: #0c0c14;
+      --surface-color: #13131f;
+      --surface-header: #181826;
+      --border-color: #1f1f32;
+      --accent-color: #6366f1;
+      --text-main: #f1f5f9;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 32px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header-title-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .header-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-color);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .kpis {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .kpi {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 24px;
+      flex: 1;
+      min-width: 150px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: border-color 0.2s ease;
+    }
+
+    .kpi:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .kv {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .green { color: var(--green); }
+    .amber { color: var(--amber); }
+    .blue { color: var(--blue); }
+
+    .wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-color);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--surface-header);
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(99, 102, 241, 0.03);
+    }
+
+    td[style*="font-family:monospace"] {
+      font-family: 'JetBrains Mono', monospace !important;
+      color: #cbd5e1;
+    }
+
+    .wa-link {
+      color: #10b981;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .wa-link:hover {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
   </style>
 </head>
 <body>
-  <h1>👤 Owner / Business Name Lookup</h1>
+  <div class="header-title-container">
+    <div class="header-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </div>
+    <h1>Owner / Business Name Lookup</h1>
+  </div>
   <div class="sub">pg-hub.in · Karvenagar · Google + DuckDuckGo Search · 13 Jul 2026 22:26</div>
   <div class="kpis">
     <div class="kpi"><div class="kv green">36</div><div class="kl">Names Found</div></div>
@@ -42,7 +206,7 @@
           <td><span style="color:#ef4444;font-weight:700;font-size:10px">HOT</span></td>
           <td style="font-family:monospace;font-size:12px">098229 23444</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822923444" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822923444" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -51,7 +215,7 @@
           <td><span style="color:#ef4444;font-weight:700;font-size:10px">HOT</span></td>
           <td style="font-family:monospace;font-size:12px">096655 84090</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919665584090" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919665584090" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -60,7 +224,7 @@
           <td><span style="color:#ef4444;font-weight:700;font-size:10px">HOT</span></td>
           <td style="font-family:monospace;font-size:12px">098222 47261</td>
           <td style="color:#22c55e;font-weight:600">Saheli Home Ladies</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822247261" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822247261" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -69,7 +233,7 @@
           <td><span style="color:#ef4444;font-weight:700;font-size:10px">HOT</span></td>
           <td style="font-family:monospace;font-size:12px">098228 44888</td>
           <td style="color:#22c55e;font-weight:600">Nairs</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822844888" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822844888" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -87,7 +251,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">082085 46027</td>
           <td style="color:#22c55e;font-weight:600">Next Home Girls</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918208546027" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918208546027" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -96,7 +260,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">070301 16464</td>
           <td style="color:#22c55e;font-weight:600">Happy Days Girls</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917030116464" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917030116464" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -105,7 +269,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">094223 63298</td>
           <td style="color:#22c55e;font-weight:600">Om Raga Boys</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919422363298" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919422363298" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -114,7 +278,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">098508 81111</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919850881111" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919850881111" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -123,7 +287,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">096577 04602</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919657704602" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919657704602" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -132,7 +296,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">080876 74539</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918087674539" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918087674539" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -141,7 +305,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">093077 97429</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919307797429" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919307797429" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -150,7 +314,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">098233 12304</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919823312304" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919823312304" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -168,7 +332,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">095613 48433</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919561348433" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919561348433" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -177,7 +341,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">098225 12802</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822512802" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822512802" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -195,7 +359,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">086008 88502</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918600888502" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918600888502" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -204,7 +368,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">097129 82331</td>
           <td style="color:#22c55e;font-weight:600">Shri Hari Krupa Girls</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919712982331" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919712982331" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -213,7 +377,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">096234 17700</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919623417700" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919623417700" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -222,7 +386,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">089751 47738</td>
           <td style="color:#22c55e;font-weight:600">Iconic</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918975147738" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918975147738" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -231,7 +395,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">070662 25959</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917066225959" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917066225959" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -240,7 +404,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">074980 76732</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917498076732" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917498076732" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -249,7 +413,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">098220 98125</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822098125" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919822098125" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -258,7 +422,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">096579 34888</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919657934888" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919657934888" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -267,7 +431,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">094235 07904</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919423507904" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919423507904" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -276,7 +440,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">090118 99998</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919011899998" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919011899998" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -285,7 +449,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">086685 64314</td>
           <td style="color:#22c55e;font-weight:600">Samarth</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918668564314" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918668564314" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -294,7 +458,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">099217 58952</td>
           <td style="color:#22c55e;font-weight:600">Renuka Girls</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919921758952" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919921758952" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -303,7 +467,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">087889 03096</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918788903096" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918788903096" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -312,7 +476,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">078218 50494</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917821850494" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917821850494" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -321,7 +485,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">098505 52121</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919850552121" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919850552121" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -330,7 +494,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">097656 58658</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919765658658" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919765658658" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -339,7 +503,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">077760 27776</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917776027776" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917776027776" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -348,7 +512,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">092701 67878</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919270167878" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919270167878" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -357,7 +521,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">094235 70221</td>
           <td style="color:#22c55e;font-weight:600">Darekars Ladies</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919423570221" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919423570221" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -366,7 +530,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">086249 51879</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918624951879" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918624951879" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -375,7 +539,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">083088 77879</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918308877879" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918308877879" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -384,7 +548,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">092093 68016</td>
           <td style="color:#22c55e;font-weight:600">Madhav Niwas</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919209368016" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919209368016" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -393,7 +557,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">088306 10452</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918830610452" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918830610452" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -402,7 +566,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">083900 83602</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918390083602" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918390083602" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -411,7 +575,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">074984 88801</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917498488801" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917498488801" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -429,7 +593,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">077698 48109</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917769848109" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917769848109" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -438,7 +602,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">084465 16238</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918446516238" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918446516238" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -447,7 +611,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">083789 99274</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918378999274" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918378999274" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -456,7 +620,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">077966 59659</td>
           <td style="color:#22c55e;font-weight:600">Tulip Girls</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917796659659" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917796659659" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -474,7 +638,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">077750 27815</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917775027815" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917775027815" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Name in Results (cleaned)</td>
         </tr>
         <tr>
@@ -483,7 +647,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">090756 91414</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919075691414" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919075691414" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">CAPTCHA — pausing 30s</td>
         </tr>
         <tr>
@@ -492,7 +656,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">070305 08304</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917030508304" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917030508304" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">CAPTCHA — pausing 30s</td>
         </tr>
         <tr>
@@ -501,7 +665,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">075886 13942</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917588613942" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917588613942" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">CAPTCHA — pausing 30s</td>
         </tr>
         <tr>
@@ -519,7 +683,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">082083 23428</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918208323428" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918208323428" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -528,7 +692,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">074107 92020</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917410792020" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917410792020" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -564,7 +728,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">095521 80200</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919552180200" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919552180200" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -573,7 +737,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">073978 24242</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917397824242" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917397824242" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -582,7 +746,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">093079 20964</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919307920964" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919307920964" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -591,7 +755,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">089751 47738</td>
           <td style="color:#22c55e;font-weight:600">Iconic</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918975147738" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918975147738" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -600,7 +764,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">091469 95120</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919146995120" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919146995120" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -609,7 +773,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">077200 38887</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917720038887" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917720038887" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -627,7 +791,7 @@
           <td><span style="color:#f59e0b;font-weight:700;font-size:10px">WARM</span></td>
           <td style="font-family:monospace;font-size:12px">094036 00684</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919403600684" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919403600684" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -636,7 +800,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">070302 64949</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917030264949" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917030264949" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -645,7 +809,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">087882 92371</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918788292371" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918788292371" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -663,7 +827,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">083830 27664</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918383027664" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918383027664" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -690,7 +854,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">086685 64314</td>
           <td style="color:#22c55e;font-weight:600">Samarth</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918668564314" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918668564314" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Name Found</td>
         </tr>
         <tr>
@@ -699,7 +863,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">080804 96574</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918080496574" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918080496574" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -726,7 +890,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">095454 51210</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919545451210" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919545451210" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -753,7 +917,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">078758 61912</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917875861912" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917875861912" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -762,7 +926,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">072370 82370</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917237082370" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917237082370" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -780,7 +944,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">077200 38887</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917720038887" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917720038887" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -798,7 +962,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">097381 21212</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919738121212" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919738121212" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -807,7 +971,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">073857 77377</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917385777377" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/917385777377" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -816,7 +980,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">083086 53180</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918308653180" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918308653180" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -861,7 +1025,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">099213 31189</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919921331189" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/919921331189" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -879,7 +1043,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">095454 51210</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919545451210" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/919545451210" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -942,7 +1106,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">0788 788 0784</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917887880784" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917887880784" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -951,7 +1115,7 @@
           <td><span style="color:#3b82f6;font-weight:700;font-size:10px">NURTURE</span></td>
           <td style="font-family:monospace;font-size:12px">084828 02405</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918482802405" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">Active on WhatsApp <a href="https://wa.me/918482802405" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -996,7 +1160,7 @@
           <td><span style="color:#6b7280;font-weight:700;font-size:10px">LOW</span></td>
           <td style="font-family:monospace;font-size:12px">0788 788 0998</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917887880998" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917887880998" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1005,7 +1169,7 @@
           <td><span style="color:#6b7280;font-weight:700;font-size:10px">LOW</span></td>
           <td style="font-family:monospace;font-size:12px">077589 62091</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917758962091" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/917758962091" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1023,7 +1187,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">088845 18010</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1032,7 +1196,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">080 4762 2222</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1041,7 +1205,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">0124 620 1743</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#94a3b8;font-size:11px">Not Checked <a href="https://wa.me/911246201743" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#94a3b8;font-size:11px">Not Checked <a href="https://wa.me/911246201743" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">Not Checked</td>
         </tr>
         <tr>
@@ -1050,7 +1214,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">088845 18010</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1059,7 +1223,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">088845 18010</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1068,7 +1232,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">088845 18010</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1077,7 +1241,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">080 4762 2222</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1086,7 +1250,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">080 4762 2222</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1095,7 +1259,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">088845 18010</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918884518010" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1104,7 +1268,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">080 4762 2222</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr>
         <tr>
@@ -1113,7 +1277,7 @@
           <td><span style="color:#8b5cf6;font-weight:700;font-size:10px">B2B ENTERPRISE</span></td>
           <td style="font-family:monospace;font-size:12px">080 4762 2222</td>
           <td style="color:#64748b;font-weight:600">—</td>
-          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" style="color:#22c55e;text-decoration:none;font-size:11px">📲 WA</a></td>
+          <td style="color:#22c55e;font-size:11px">WA Page (Likely Active) <a href="https://wa.me/918047622222" target="_blank" class="wa-link"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>WA</a></td>
           <td style="font-size:10px;color:#64748b">No Results</td>
         </tr></tbody>
     </table>
